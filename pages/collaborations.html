@@ -59,16 +59,32 @@
   </footer>
 
   <div id="ash-player">
-    <audio id="ap-audio" preload="metadata"></audio>
-    <img id="ap-cover" alt="Music cover">
-    <div id="ap-title"></div>
-    <button id="ap-prev" aria-label="Previous">قبلی</button>
-    <button id="ap-play" aria-label="Play or pause">پخش</button>
-    <button id="ap-next" aria-label="Next">بعدی</button>
-    <input id="ap-seek" type="range" min="0" max="100" value="0">
-    <button id="ap-mute" aria-label="Mute">صدا</button>
-    <input id="ap-volume" type="range" min="0" max="1" step="0.01" value="1">
+  <audio id="ap-audio" preload="metadata"></audio>
+  <button id="ap-open" class="ap-open" type="button" aria-label="Open music player">♫</button>
+  <div class="ap-panel">
+    <div class="ap-top">
+      <img id="ap-cover" class="ap-cover" alt="Music cover" width="1254" height="1254">
+      <div class="ap-info">
+        <div id="ap-title" class="ap-title">ATОMI MIX</div>
+        <div class="ap-artist">ASHKAN SALARI</div>
+      </div>
+      <button id="ap-prev" aria-label="Previous track">⏮</button>
+      <button id="ap-play" aria-label="Play">▶</button>
+      <button id="ap-next" aria-label="Next track">⏭</button>
+      <button id="ap-close" aria-label="Close music player">✕</button>
+    </div>
+    <div class="ap-progress">
+      <span id="ap-current" class="ap-time">0:00</span>
+      <input id="ap-seek" type="range" min="0" max="1000" value="0">
+      <span id="ap-duration" class="ap-time">0:00</span>
+    </div>
+    <div class="ap-bottom">
+      <span class="ap-label">NOW PLAYING</span>
+      <button id="ap-mute" aria-label="Mute">🔊</button>
+      <input id="ap-volume" class="ap-volume" type="range" min="0" max="1" step="0.01" value="0.8">
+    </div>
   </div>
+</div>
 
   <script src="../assets/player.js"></script>
 </body>
