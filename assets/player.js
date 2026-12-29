@@ -36,7 +36,19 @@
   }
 
   openBtn.addEventListener('click',openPlayer);
-  closeBtn.addEventListener('click',closePlayer);
+  closeBtn.addEventListener('click',function(event){
+    event.preventDefault();
+    event.stopPropagation();
+    closePlayer();
+  });
+
+  document.addEventListener('click',function(event){
+    const target = event.target;
+    if(target && target.closest && target.closest('#ap-close')){
+      event.preventDefault();
+      closePlayer();
+    }
+  },true);
 
   function timeText(value){
     if(!Number.isFinite(value)) return '0:00';

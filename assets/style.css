@@ -590,3 +590,21 @@ header.page-header{position:relative}
   #ash-player .ap-open{transition:transform .2s,box-shadow .2s}
   #ash-player .ap-open:active{transform:scale(.92)}
 }
+
+
+/* ===== MOBILE CLOSE BUTTON FIX ===== */
+#ash-player #ap-close{
+  position:relative;
+  z-index:5;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  min-width:42px;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  touch-action:manipulation;
+  pointer-events:auto;
+  cursor:pointer;
+}
