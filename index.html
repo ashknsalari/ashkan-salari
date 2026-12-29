@@ -225,7 +225,7 @@ footer .logo{font-size:14px}
   header{padding:18px 5%;flex-direction:column;gap:17px}
   nav{gap:17px}
   nav a{font-size:10px}
-  .hero{min-height:760px;padding-top:180px}
+  .hero{min-height:900px;padding:180px 20px 260px}
   h1{letter-spacing:-3px}
   .subtitle{font-size:10px;letter-spacing:3px}
   section{padding:70px 6%}
@@ -332,6 +332,112 @@ footer .logo{font-size:14px}
   #ash-player button{padding:5px;min-width:29px}
 }
 
+
+/* MUSIC TRACK COLLECTION */
+.track-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  max-width:900px;
+  margin:0 auto;
+}
+.track-card{
+  overflow:hidden;
+  background:linear-gradient(145deg,#1b0c09,#0d0807);
+  border:1px solid #ffffff20;
+  transition:.35s;
+}
+.track-card:hover{
+  transform:translateY(-7px);
+  border-color:#ff392e88;
+  box-shadow:0 15px 40px #ff241822;
+}
+.track-art{
+  position:relative;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#160907;
+}
+.track-art img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  transition:transform .5s;
+}
+.track-card:hover .track-art img{transform:scale(1.05)}
+.track-number{
+  position:absolute;
+  top:15px;
+  left:15px;
+  direction:ltr;
+  padding:7px 10px;
+  background:#080504cc;
+  color:#ff5146;
+  font:10px Orbitron,sans-serif;
+}
+.track-art-placeholder{
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle,#64120f,#100706 70%);
+}
+.placeholder-brand{
+  direction:ltr;
+  text-align:center;
+  font:900 clamp(28px,5vw,52px)/1.3 Orbitron,sans-serif;
+  text-shadow:0 0 30px #ff241866;
+}
+.placeholder-brand span{color:var(--red)}
+.track-details{padding:22px}
+.track-details h3{
+  direction:ltr;
+  font:800 19px Orbitron,sans-serif;
+}
+.track-details p{
+  direction:ltr;
+  color:var(--muted);
+  font:10px Orbitron,sans-serif;
+  margin-top:8px;
+}
+.track-play{
+  margin-top:20px;
+  padding:12px 17px;
+  border:1px solid #ff392e88;
+  background:#ff241811;
+  color:#fff;
+  font:700 10px Orbitron,sans-serif;
+  cursor:pointer;
+  transition:.25s;
+}
+.track-play:hover{
+  background:var(--red);
+  box-shadow:0 0 20px #ff241855;
+}
+.music-link{text-align:center;margin-top:35px}
+@media(max-width:600px){
+  .track-grid{grid-template-columns:1fr;gap:18px}
+  .track-details{padding:18px}
+}
+
+
+@media(max-width:900px){
+  #ash-player.is-compact{
+    bottom:8px;
+    padding:7px 10px;
+    border-radius:14px;
+  }
+  #ash-player.is-compact .ap-cover,
+  #ash-player.is-compact .ap-progress,
+  #ash-player.is-compact .ap-bottom{
+    display:none;
+  }
+  #ash-player.is-compact .ap-top{gap:7px}
+  #ash-player.is-compact .ap-title{font-size:11px}
+  #ash-player.is-compact #ap-play{
+    width:36px;height:36px;font-size:15px;
+  }
+}
+
 </style>
 </head>
 
@@ -419,20 +525,44 @@ footer .logo{font-size:14px}
 </section>
 
 <section id="music">
-  <div class="music reveal">
-    <div class="music-inner">
-      <div class="kicker">THE SOUND / 02</div>
-      <h2>MY MUSIC.<br>MY WORLD.</h2>
-      <p>
-        آثار و موسیقی من رو در صفحه رسمی SoundCloud دنبال کن.
-        منتظر انتشارهای جدید باش و همراه این مسیر بمون.
-      </p>
-      <a class="btn primary"
-         href="https://on.soundcloud.com/1nLnTnEB1ypcT4qNsC"
-         target="_blank" rel="noopener noreferrer">
-        LISTEN ON SOUNDCLOUD ↗
-      </a>
-    </div>
+  <div class="heading reveal">
+    <div class="kicker">THE SOUND / 02</div>
+    <h2>MY MUSIC. MY WORLD.</h2>
+    <p>موسیقی من رو بشنو و وارد دنیای صدام شو.</p>
+  </div>
+
+  <div class="track-grid">
+    <article class="track-card reveal">
+      <div class="track-art">
+        <img src="covers/atomi-cover.png" alt="ATОMI MIX cover">
+        <span class="track-number">01 / TRACK</span>
+      </div>
+      <div class="track-details">
+        <h3>ATОMI MIX</h3>
+        <p>ASHKAN SALARI</p>
+        <button class="track-play" type="button" data-track-index="0">▶ PLAY TRACK</button>
+      </div>
+    </article>
+
+    <article class="track-card reveal">
+      <div class="track-art track-art-placeholder">
+        <div class="placeholder-brand">ASHKAN<br><span>SALARI</span></div>
+        <span class="track-number">02 / TRACK</span>
+      </div>
+      <div class="track-details">
+        <h3>SOS MOMENTO</h3>
+        <p>ASHKAN SALARI</p>
+        <button class="track-play" type="button" data-track-index="1">▶ PLAY TRACK</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="music-link reveal">
+    <a class="btn primary"
+       href="https://on.soundcloud.com/1nLnTnEB1ypcT4qNsC"
+       target="_blank" rel="noopener noreferrer">
+      MORE ON SOUNDCLOUD ↗
+    </a>
   </div>
 </section>
 
@@ -550,6 +680,19 @@ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
   ];
   let index = 0;
 
+  document.querySelectorAll('.track-play[data-track-index]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const selectedIndex = Number(button.dataset.trackIndex);
+      if(!Number.isInteger(selectedIndex) || !tracks[selectedIndex]) return;
+      loadTrack(selectedIndex);
+      togglePlay();
+      document.getElementById('ash-player').scrollIntoView({
+        behavior:'smooth',
+        block:'nearest'
+      });
+    });
+  });
+
   function timeText(value){
     if(!Number.isFinite(value)) return '0:00';
     const m = Math.floor(value/60);
@@ -563,9 +706,15 @@ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
     title.textContent = track.title;
     if(track.cover){
       cover.src = track.cover;
+      cover.alt = track.title + ' cover';
+      cover.classList.remove('ap-placeholder');
       cover.style.display = 'block';
     }else{
-      cover.style.display = 'none';
+      cover.removeAttribute('src');
+      cover.alt = 'ASHKAN SALARI';
+      cover.classList.add('ap-placeholder');
+      cover.style.display = 'flex';
+      cover.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108"%3E%3Crect width="108" height="108" fill="%23100706"/%3E%3Ctext x="54" y="58" fill="%23ff392e" font-size="13" font-weight="900" text-anchor="middle" font-family="Arial"%3EASHKAN%3C/text%3E%3C/svg%3E';
     }
     audio.src = track.src;
     audio.load();
@@ -601,6 +750,10 @@ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
   audio.addEventListener('play',()=>playBtn.textContent='❚❚');
   audio.addEventListener('pause',()=>playBtn.textContent='▶');
+  audio.addEventListener('error',()=>{
+    playBtn.textContent='▶';
+    title.textContent = tracks[index].title + ' — AUDIO ERROR';
+  });
   audio.addEventListener('loadedmetadata',()=>{
     duration.textContent=timeText(audio.duration);
   });
@@ -628,6 +781,15 @@ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
     audio.muted=!audio.muted;
     mute.textContent=audio.muted?'🔇':'🔊';
   });
+
+
+  const player=document.getElementById('ash-player');
+  const updatePlayerMode=()=>{
+    player.classList.toggle('is-compact',window.scrollY>180);
+  };
+  window.addEventListener('scroll',updatePlayerMode,{passive:true});
+  document.addEventListener('scroll',updatePlayerMode,{passive:true,capture:true});
+  updatePlayerMode();
 
   audio.volume=0.8;
   loadTrack(0);
