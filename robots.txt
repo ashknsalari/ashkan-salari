@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashknsalari.github.io/ashkan-salari/sitemap.xml
