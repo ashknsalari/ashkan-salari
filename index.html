@@ -4,10 +4,42 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08060c">
-<title>ASHKAN SALARI | OFFICIAL</title>
-<meta name="description" content="ASHKAN SALARI - Official Artist Website">
+<title>ASHKAN SALARI | Official Artist Website</title>
+<meta name="description" content="وب‌سایت رسمی اشکان سالاری؛ شنیدن آثار موسیقی، دنبال‌کردن تازه‌ترین انتشارها و ارتباط با هنرمند در شبکه‌های اجتماعی.">
+<meta name="author" content="ASHKAN SALARI">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ashknsalari.github.io/ashkan-salari/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="ASHKAN SALARI">
+<meta property="og:title" content="ASHKAN SALARI | Official Artist Website">
+<meta property="og:description" content="وب‌سایت رسمی اشکان سالاری؛ موسیقی، آثار و ارتباط با هنرمند.">
+<meta property="og:url" content="https://ashknsalari.github.io/ashkan-salari/">
+<meta property="og:image" content="https://ashknsalari.github.io/ashkan-salari/hero-bg.webp">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASHKAN SALARI | Official Artist Website">
+<meta name="twitter:description" content="وب‌سایت رسمی اشکان سالاری؛ موسیقی، آثار و ارتباط با هنرمند.">
+<meta name="twitter:image" content="https://ashknsalari.github.io/ashkan-salari/hero-bg.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "ASHKAN SALARI",
+  "url": "https://ashknsalari.github.io/ashkan-salari/",
+  "jobTitle": "Music Artist",
+  "sameAs": [
+    "https://on.soundcloud.com/1nLnTnEB1ypcT4qNsC",
+    "https://youtube.com/@ashknsalari",
+    "https://www.instagram.com/ashknsalari/"
+  ]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
@@ -58,7 +90,7 @@ nav a:hover{color:var(--red)}
 .hero{
   background:
     linear-gradient(180deg,rgba(8,6,12,.28),rgba(8,6,12,.58)),
-    url("hero-bg.png") center center / cover no-repeat;
+    url("hero-bg.webp") center center / cover no-repeat;
   min-height:850px;padding:150px 20px 100px;
   display:flex;align-items:center;justify-content:center;
   text-align:center;position:relative;overflow:hidden;
@@ -176,8 +208,8 @@ section{padding:90px 7%}
 }
 .music{
   padding:55px 35px;position:relative;overflow:hidden;
-  border:1px solid #a855f766;
-  background:radial-gradient(ellipse at 90% 50%,#8f171044,transparent 45%),#110d18;
+  border:1px solid #ff392e66;
+  background:radial-gradient(ellipse at 90% 50%,#8f171044,transparent 45%),#100706;
 }
 .music:after{
   content:"MUSIC";position:absolute;right:-20px;bottom:-45px;
@@ -194,7 +226,7 @@ section{padding:90px 7%}
 .art{
   min-height:300px;display:grid;place-items:center;
   text-align:center;
-  background:radial-gradient(circle,#8f171044,transparent 65%),#120a08;
+  background:radial-gradient(circle,#8f171044,transparent 65%),#100706;
   border:1px solid #ffffff22;
 }
 .art strong{
@@ -223,8 +255,22 @@ footer .logo{font-size:14px}
 .reveal.show{opacity:1;transform:translateY(0)}
 @media(max-width:750px){
   header{padding:18px 5%;flex-direction:column;gap:17px}
-  nav{gap:17px}
+  nav{
+    width:100%;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px 18px;
+  }
   nav a{font-size:10px}
+  .btn{
+    min-height:46px;
+    padding:14px 20px;
+  }
+  .track-play{
+    min-height:44px;
+    padding:12px 18px;
+  }
   .hero{min-height:900px;padding:180px 20px 260px}
   h1{letter-spacing:-3px}
   .subtitle{font-size:10px;letter-spacing:3px}
@@ -534,7 +580,7 @@ footer .logo{font-size:14px}
   <div class="track-grid">
     <article class="track-card reveal">
       <div class="track-art">
-        <img src="covers/atomi-cover.png" alt="ATОMI MIX cover">
+        <img src="covers/atomi-cover.webp" alt="ATОMI MIX cover" width="1254" height="1254" loading="lazy" decoding="async">
         <span class="track-number">01 / TRACK</span>
       </div>
       <div class="track-details">
@@ -640,7 +686,7 @@ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 <div id="ash-player">
   <audio id="ap-audio" preload="metadata"></audio>
   <div class="ap-top">
-    <img id="ap-cover" class="ap-cover" src="covers/atomi-cover.png" alt="Track cover">
+    <img id="ap-cover" class="ap-cover" src="covers/atomi-cover.webp" alt="Track cover" width="1254" height="1254" decoding="async">
     <div class="ap-info">
       <div id="ap-title" class="ap-title">ATОMI MIX</div>
       <div class="ap-artist">ASHKAN SALARI</div>
@@ -675,7 +721,7 @@ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
   const mute = document.getElementById('ap-mute');
 
   const tracks = [
-    {title:'ATОMI MIX',src:'music/atomi_mix.mp3',cover:'covers/atomi-cover.png'},
+    {title:'ATОMI MIX',src:'music/atomi_mix.mp3',cover:'covers/atomi-cover.webp'},
     {title:'SOS MOMENTO',src:'music/SOS MOMENTO.mp3',cover:null}
   ];
   let index = 0;
