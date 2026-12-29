@@ -608,3 +608,76 @@ header.page-header{position:relative}
   pointer-events:auto;
   cursor:pointer;
 }
+
+
+/* ===== OFFICIAL-STYLE SOCIAL ICONS ===== */
+.social-icon{
+  position:relative;
+  z-index:1;
+  border-radius:14px;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.social-icon svg{
+  width:36px;
+  height:36px;
+  display:block;
+}
+.social:hover .social-icon{
+  transform:translateY(-3px) scale(1.06);
+  box-shadow:0 0 24px color-mix(in srgb,var(--accent) 35%,transparent);
+}
+.soundcloud-icon{color:#ff7417;background:#ff741718}
+.youtube-icon{color:#ff1744;background:#ff174418}
+.instagram-icon{color:#d66aff;background:#c56aff18}
+.footer-links{align-items:center;gap:14px}
+.footer-links a{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border:1px solid #ffffff24;
+  border-radius:50%;
+  transition:.25s ease;
+}
+.footer-links a:hover{
+  transform:translateY(-3px);
+  border-color:var(--red);
+  box-shadow:0 0 15px #ff392e55;
+}
+.footer-social-icon{font-size:17px;font-weight:900}
+.soundcloud-mini{color:#ff7417}
+.youtube-mini{color:#ff1744}
+.instagram-mini{color:#d66aff}
+
+/* ===== PREMIUM SOCIAL LOGOS ===== */
+.social-icon{
+  width:72px;
+  height:72px;
+  padding:5px;
+  border-radius:17px;
+  overflow:hidden;
+  background:#080808;
+  border:1px solid #ffffff35;
+  box-shadow:0 5px 22px #00000080;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.social-icon img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.social:hover .social-icon{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 0 25px color-mix(in srgb,var(--accent) 45%,transparent);
+}
+.footer-social-img{
+  display:block;
+  width:27px;
+  height:27px;
+  object-fit:contain;
+}
+.footer-links a{
+  overflow:hidden;
+  background:#090909;
+}
