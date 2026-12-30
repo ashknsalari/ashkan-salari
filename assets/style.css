@@ -1565,3 +1565,28 @@ header.page-header{position:relative}
   object-fit: cover;
   align-self: center;
 }
+
+
+/* ===== ASHKNSALARI — DESKTOP HERO REFINEMENT ===== */
+@media (min-width:751px){
+  .hero{
+    min-height:760px;
+    grid-template-columns:1.1fr .9fr;
+    gap:3%;
+  }
+
+  .hero-portrait{
+    width:min(100%,380px);
+    justify-self:end;
+    margin-right:clamp(0px,2vw,24px);
+  }
+
+  .portrait-mark{
+    right:-12px;
+    font-size:12px;
+  }
+
+  .hero-content{
+    max-width:570px;
+  }
+}
