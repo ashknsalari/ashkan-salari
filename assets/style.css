@@ -43,78 +43,80 @@ nav{display:flex;gap:25px}
 nav a{font-size:12px;color:#c5bbce;transition:.3s}
 nav a:hover{color:var(--red)}
 .hero{
+  position:relative;min-height:850px;padding:145px 8% 105px;
+  display:grid;grid-template-columns:1.05fr .95fr;
+  align-items:center;gap:4%;overflow:hidden;isolation:isolate;
+  text-align:left;
   background:
-    linear-gradient(180deg,rgba(8,6,12,.28),rgba(8,6,12,.58)),
-    url("../hero-bg.webp") center center / cover no-repeat;
-  min-height:850px;padding:150px 20px 100px;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;position:relative;overflow:hidden;
+    linear-gradient(90deg,rgba(7,6,7,.96),rgba(7,6,7,.82) 48%,rgba(7,6,7,.38)),
+    url("../hero-bg.webp") center/cover no-repeat;
 }
 .hero:before{
-  content:"";
-  position:absolute;
-  inset:-20%;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at 18% 45%,#ff241833,transparent 38%),
-    radial-gradient(ellipse at 82% 55%,#a10d1233,transparent 42%);
-  filter:blur(35px);
-  animation:cinematicGlow 9s ease-in-out infinite alternate;
-  z-index:1;
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 78% 48%,#b51b1430,transparent 36%),
+             linear-gradient(0deg,#080504,transparent 24%);
 }
-@keyframes cinematicGlow{
-  0%{transform:scale(1) translateX(-2%);opacity:.55}
-  100%{transform:scale(1.12) translateX(2%);opacity:1}
-}
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-35px)}
-}
-.hero-content{position:relative;z-index:2;max-width:1000px}
+.hero-content{position:relative;z-index:3;max-width:620px}
 .tag{
-  display:inline-block;padding:10px 20px;
-  border:1px solid #ff241877;border-radius:30px;
-  color:#e0baff;background:#ff241811;
-  font:600 10px Orbitron,sans-serif;
-  letter-spacing:3px;margin-bottom:35px;
-  direction:ltr;
+  display:inline-block;padding:9px 15px;border:1px solid #ff493c55;
+  color:#f1c2bc;background:#190b0a99;font:600 9px Orbitron,sans-serif;
+  letter-spacing:2.5px;margin-bottom:27px;direction:ltr;
 }
-h1{
-  direction:ltr;
-  font:900 clamp(48px,11vw,120px)/1 Orbitron,sans-serif;
+.hero-eyebrow{
+  color:#c1aaa5;font:600 9px Orbitron,sans-serif;
+  letter-spacing:2px;margin-bottom:17px;direction:ltr;
+}
+.hero h1{
+  direction:ltr;font:900 clamp(58px,8.5vw,112px)/.91 Orbitron,sans-serif;
   letter-spacing:-5px;
 }
-h1 .name{display:block}
-h1 .surname{
+.hero h1 .name{display:block;color:#fff}
+.hero h1 .surname{
   display:block;margin-top:12px;color:transparent;
-  -webkit-text-stroke:1.5px var(--red);
-  text-shadow:0 0 30px #ff174455;
+  -webkit-text-stroke:1.4px #ed4035;
 }
-.subtitle{
-  direction:ltr;margin:30px 0 20px;
-  font:600 12px Orbitron,sans-serif;letter-spacing:5px;
-  color:#d5c6e2;
+.hero .subtitle{
+  direction:ltr;margin:27px 0 17px;
+  font:600 10px Orbitron,sans-serif;letter-spacing:3px;color:#e0c9c4;
 }
-.intro{
-  max-width:540px;margin:0 auto 30px;
-  color:var(--muted);font-size:13px;line-height:2.5;
+.hero .intro{
+  max-width:440px;margin:0 0 25px;color:#b9aaa6;
+  font-size:13px;line-height:2.3;
 }
-.buttons{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:15px 25px;border:1px solid #ffffff33;
-  border-radius:5px;font-size:12px;font-weight:800;
-  transition:.3s;
+.hero .buttons{display:flex;justify-content:flex-start;gap:12px;flex-wrap:wrap}
+.hero .btn{
+  min-height:48px;display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 20px;border:1px solid #ffffff35;border-radius:2px;
+  font-size:10px;font-weight:800;transition:.25s;
 }
-.btn.primary{
-  border:0;background:linear-gradient(110deg,#74140e,#e00040);
-  box-shadow:0 0 30px #ff241844;
+.hero .btn.primary{border-color:#b52a22;background:#a51d17}
+.hero .btn:hover{transform:translateY(-3px);border-color:#ed493e}
+.hero-index{
+  margin-top:43px;color:#82736f;font:9px Orbitron,sans-serif;
+  letter-spacing:2px;direction:ltr;
 }
-.btn:hover{transform:translateY(-5px);box-shadow:0 10px 35px #ff241855}
+.hero-portrait{
+  position:relative;z-index:2;grid-column:2;grid-row:1;
+  justify-self:center;width:min(100%,510px);aspect-ratio:1/1.08;
+}
+.portrait-frame{
+  position:absolute;inset:0;overflow:hidden;background:#120b0a;
+  border:1px solid #ffffff20;box-shadow:0 25px 90px #000b,0 0 65px #9d1c1c24;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%);
+}
+.portrait-frame img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%;
+}
+.portrait-mark{
+  position:absolute;z-index:2;right:-18px;bottom:12%;color:#fff;
+  font:900 15px/1.5 Orbitron,sans-serif;letter-spacing:2px;
+  text-align:right;text-shadow:0 3px 18px #000;
+}
+.portrait-mark span{color:#ed493e;font-size:8px;letter-spacing:3px}
 .hero-bottom{
-  position:absolute;bottom:35px;left:7%;
-  color:#81758d;font:10px Orbitron,sans-serif;
-  direction:ltr;letter-spacing:3px;
+  position:absolute;bottom:28px;left:8%;color:#8d7e79;
+  font:9px Orbitron,sans-serif;direction:ltr;letter-spacing:2px;
 }
 .hero-bottom span{color:var(--red)}
 section{padding:90px 7%}
@@ -226,7 +228,26 @@ footer .logo{font-size:14px}
     min-height:44px;
     padding:12px 18px;
   }
-  .hero{min-height:900px;padding:180px 20px 260px}
+  .hero{
+    min-height:unset;padding:125px 7% 95px;
+    grid-template-columns:1fr;gap:0;text-align:center;
+    background:
+      linear-gradient(180deg,rgba(7,6,7,.62),rgba(7,6,7,.9)),
+      url("../hero-bg.webp") center/cover no-repeat;
+  }
+  .hero-portrait{
+    grid-column:1;grid-row:1;width:min(88%,390px);
+    margin:0 auto 5px;aspect-ratio:1/1.02;
+  }
+  .portrait-mark{right:-10px;bottom:10%;font-size:12px}
+  .hero-content{grid-column:1;grid-row:2;width:100%;margin:auto}
+  .hero-eyebrow{font-size:8px;letter-spacing:1.5px}
+  .hero h1{font-size:clamp(48px,13vw,76px);letter-spacing:-3px}
+  .hero .subtitle{font-size:9px;letter-spacing:2px}
+  .hero .intro{margin:0 auto 22px;max-width:440px}
+  .hero .buttons{justify-content:center}
+  .hero-index{margin-top:30px}
+  .hero-bottom{left:7%;bottom:22px;font-size:8px}
   h1{letter-spacing:-3px}
   .subtitle{font-size:10px;letter-spacing:3px}
   section{padding:70px 6%}
@@ -680,4 +701,867 @@ header.page-header{position:relative}
 .footer-links a{
   overflow:hidden;
   background:#090909;
+}
+
+/* ===== ASHKN PREMIUM SOCIAL INTERACTION ===== */
+
+.social-icon{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  transform:translateZ(0);
+  border:1px solid #ffffff45;
+  background:linear-gradient(145deg,#171717,#050505 70%);
+  box-shadow:
+    0 5px 20px #00000090,
+    inset 0 1px 1px #ffffff20;
+  transition:
+    transform .32s cubic-bezier(.2,.8,.2,1),
+    box-shadow .32s ease,
+    border-color .32s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.social-icon::after{
+  content:"";
+  position:absolute;
+  inset:-50%;
+  z-index:-1;
+  background:linear-gradient(
+    115deg,
+    transparent 38%,
+    #ffffff20 48%,
+    #ffffff05 53%,
+    transparent 63%
+  );
+  transform:translateX(-65%) rotate(15deg);
+  transition:transform .65s ease;
+  pointer-events:none;
+}
+
+.social-icon img{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transition:transform .32s ease,filter .32s ease;
+}
+
+.social:hover .social-icon,
+.social:focus-within .social-icon{
+  transform:translateY(-5px) scale(1.055);
+  border-color:#ff5148aa;
+  box-shadow:
+    0 0 10px #ff392e55,
+    0 0 28px #ff392e35,
+    0 9px 24px #000000a0,
+    inset 0 0 12px #ffffff12;
+}
+
+.social:hover .social-icon::after,
+.social:focus-within .social-icon::after{
+  transform:translateX(65%) rotate(15deg);
+}
+
+.social:hover .social-icon img{
+  transform:scale(1.045);
+  filter:brightness(1.12);
+}
+
+.social-icon:active{
+  transform:scale(.94);
+  transition-duration:.1s;
+}
+
+.footer-links a{
+  overflow:hidden;
+  background:linear-gradient(145deg,#171717,#050505);
+  border-color:#ffffff35;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.footer-links a:active{
+  transform:scale(.88);
+  box-shadow:0 0 16px #ff392e70;
+}
+
+.footer-social-img{
+  transition:transform .25s ease,filter .25s ease;
+}
+
+.footer-links a:hover .footer-social-img{
+  transform:scale(1.12);
+  filter:brightness(1.2);
+}
+
+@media(prefers-reduced-motion:reduce){
+  .social-icon,
+  .social-icon img,
+  .social-icon::after,
+  .footer-links a,
+  .footer-social-img{
+    transition:none!important;
+  }
+}
+
+
+/* ===== CINEMATIC HERO / MOBILE REFINEMENT ===== */
+@media(max-width:750px){
+  .hero{
+    padding-top:110px;
+    padding-bottom:105px;
+  }
+  .hero-portrait{
+    width:min(78%,320px);
+    margin:0 auto 18px;
+    aspect-ratio:1 / 1.02;
+  }
+  .portrait-mark{
+    right:-8px;
+    bottom:9%;
+    font-size:11px;
+  }
+  .hero-content{
+    padding-inline:2px;
+  }
+  .hero-index{
+    margin-top:25px;
+  }
+}
+
+/* Keep the collapsed player away from text and controls */
+#ash-player:not(.is-open){
+  left:auto;
+  right:18px;
+  bottom:20px;
+  transform:none;
+}
+@media(max-width:480px){
+  #ash-player:not(.is-open){
+    right:16px;
+    bottom:18px;
+  }
+}
+
+/* Compact floating player on mobile */
+@media(max-width:750px){
+  #ash-player:not(.is-open){
+    width:46px;
+    height:46px;
+    right:12px;
+    bottom:12px;
+  }
+  #ash-player:not(.is-open) .ap-open{
+    width:46px;
+    height:46px;
+    font-size:25px;
+  }
+}
+
+/* ===== ASHKNSALARI PREMIUM GLASS PLAYER ===== */
+
+#ash-player:not(.is-open) .ap-open {
+  background:linear-gradient(145deg,rgba(255,65,55,.82),rgba(115,12,12,.62));
+  border:1px solid rgba(255,255,255,.32);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:
+    0 8px 30px rgba(0,0,0,.35),
+    0 0 24px rgba(255,36,24,.35),
+    inset 0 1px 1px rgba(255,255,255,.35);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),
+             box-shadow .35s ease;
+}
+
+#ash-player:not(.is-open) .ap-open:active {
+  transform:scale(.88) rotate(-12deg);
+}
+
+#ash-player.is-open {
+  background:
+    linear-gradient(135deg,rgba(42,25,25,.76),rgba(12,10,13,.72));
+  border:1px solid rgba(255,255,255,.2);
+  border-top-color:rgba(255,255,255,.42);
+  border-radius:22px;
+  backdrop-filter:blur(28px) saturate(165%);
+  -webkit-backdrop-filter:blur(28px) saturate(165%);
+  box-shadow:
+    0 20px 65px rgba(0,0,0,.48),
+    0 0 35px rgba(255,36,24,.13),
+    inset 0 1px 1px rgba(255,255,255,.16);
+  overflow:hidden;
+}
+
+#ash-player.is-open:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(125deg,
+    rgba(255,255,255,.12),
+    transparent 32%,
+    rgba(255,40,30,.07) 75%,
+    transparent);
+}
+
+#ash-player.is-open .ap-panel {
+  position:relative;
+  animation:glassPlayerEnter .48s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes glassPlayerEnter {
+  0% {
+    opacity:0;
+    transform:translateY(22px) scale(.94);
+    filter:blur(8px);
+  }
+  70% {
+    opacity:1;
+    transform:translateY(-3px) scale(1.01);
+    filter:blur(0);
+  }
+  100% {
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:blur(0);
+  }
+}
+
+#ash-player.is-open .ap-cover {
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 5px 20px rgba(0,0,0,.35);
+}
+
+#ash-player.is-open #ap-play {
+  background:linear-gradient(145deg,#ff5146,#a81712);
+  box-shadow:0 0 22px rgba(255,36,24,.3),
+             inset 0 1px 1px rgba(255,255,255,.3);
+}
+
+#ash-player.is-open #ap-close {
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #ash-player.is-open .ap-panel {
+    animation:none;
+  }
+}
+
+
+/* ===== ASHKNSALARI GLASS PLAYER MOTION ===== */
+
+#ash-player.is-open{
+  transition:
+    width .32s cubic-bezier(.2,.8,.2,1),
+    height .32s ease,
+    padding .32s ease,
+    border-radius .32s ease,
+    box-shadow .32s ease,
+    background .32s ease;
+}
+
+#ash-player.is-open .ap-panel{
+  transform-origin:bottom center;
+}
+
+#ash-player.is-open.is-closing .ap-panel{
+  animation:glassPlayerExit .24s cubic-bezier(.55,0,.8,.35) forwards;
+  pointer-events:none;
+}
+
+@keyframes glassPlayerExit{
+  0%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:blur(0);
+  }
+  100%{
+    opacity:0;
+    transform:translateY(18px) scale(.88);
+    filter:blur(7px);
+  }
+}
+
+#ash-player.is-open:not(.is-closing) .ap-panel{
+  animation:glassPlayerEnter .48s cubic-bezier(.16,1,.3,1) both;
+}
+
+@media(prefers-reduced-motion:reduce){
+  #ash-player,
+  #ash-player .ap-panel{
+    animation:none !important;
+    transition:none !important;
+  }
+}
+
+/* ASHKNSALARI — CINEMATIC MUSIC COLLECTION */
+#music{
+  position:relative;
+  overflow:hidden;
+}
+#music .track-grid{
+  max-width:980px;
+  gap:26px;
+}
+#music .track-card{
+  position:relative;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(35,17,15,.88),rgba(8,7,8,.96));
+  box-shadow:0 18px 55px rgba(0,0,0,.28);
+  transition:transform .4s ease,border-color .4s ease,box-shadow .4s ease;
+}
+#music .track-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(255,55,43,.55);
+  box-shadow:0 22px 60px rgba(255,36,24,.12);
+}
+#music .track-art{
+  position:relative;
+  isolation:isolate;
+}
+#music .track-art:after{
+  content:"";
+  position:absolute;
+  inset:35% 0 0;
+  z-index:1;
+  background:linear-gradient(transparent,rgba(0,0,0,.55));
+  pointer-events:none;
+}
+#music .track-art img{
+  transition:transform .8s cubic-bezier(.2,.7,.2,1);
+}
+#music .track-card:hover .track-art img{
+  transform:scale(1.055);
+}
+#music .track-number{
+  z-index:2;
+  top:16px;
+  left:16px;
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:5px;
+  background:rgba(5,5,7,.68);
+  backdrop-filter:blur(12px);
+  letter-spacing:1.5px;
+}
+#music .track-art-placeholder{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,39,29,.28),transparent 48%),
+    linear-gradient(145deg,#260b0b,#090708 72%);
+}
+#music .track-art-placeholder:before{
+  content:"SOS";
+  position:absolute;
+  z-index:0;
+  color:rgba(255,255,255,.045);
+  font:900 clamp(76px,13vw,145px)/1 Orbitron,sans-serif;
+  letter-spacing:-8px;
+  transform:rotate(-12deg);
+}
+#music .placeholder-brand{
+  position:relative;
+  z-index:2;
+  font-size:clamp(28px,5vw,52px);
+  letter-spacing:3px;
+  text-shadow:0 0 24px rgba(255,36,24,.35);
+}
+#music .placeholder-brand:after{
+  content:"SINGLE / OFFICIAL AUDIO";
+  display:block;
+  margin-top:15px;
+  color:rgba(255,255,255,.55);
+  font:9px Orbitron,sans-serif;
+  letter-spacing:3px;
+}
+#music .track-details{
+  padding:24px;
+}
+#music .track-details h3{
+  font-size:clamp(16px,2vw,20px);
+  letter-spacing:1px;
+}
+#music .track-details p{
+  letter-spacing:2px;
+}
+#music .track-play{
+  min-height:44px;
+  padding:12px 20px;
+  border-radius:5px;
+  letter-spacing:1.5px;
+  background:linear-gradient(110deg,rgba(255,36,24,.18),rgba(255,36,24,.04));
+}
+#music .track-play:hover{
+  transform:translateY(-2px);
+}
+#music .music-link .btn{
+  border-radius:5px;
+  letter-spacing:1.5px;
+}
+@media(max-width:600px){
+  #music .track-grid{
+    grid-template-columns:1fr;
+    max-width:430px;
+    gap:20px;
+  }
+  #music .track-card{
+    border-radius:12px;
+  }
+  #music .track-details{
+    padding:20px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #music .track-card,
+  #music .track-art img,
+  #music .track-play{
+    transition:none!important;
+  }
+}
+
+/* ASHKNSALARI — ARTIST BIOGRAPHY */
+.artist-about{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 50%,rgba(150,20,18,.13),transparent 42%),
+    linear-gradient(180deg,#080504,#0e0808 50%,#080504);
+}
+.artist-about .about{
+  max-width:1180px;
+  margin:auto;
+  gap:clamp(35px,6vw,85px);
+}
+.artist-about .art{
+  position:relative;
+  min-height:480px;
+  padding:35px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:12px;
+  background:
+    radial-gradient(circle at 50% 42%,rgba(255,35,25,.24),transparent 48%),
+    linear-gradient(145deg,#26100e,#090708 72%);
+  box-shadow:0 25px 80px rgba(0,0,0,.4);
+}
+.artist-about .art:before,
+.artist-about .art:after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+}
+.artist-about .art:before{
+  inset:13px;
+  border:1px solid rgba(255,255,255,.10);
+}
+.artist-about .art:after{
+  width:230px;
+  height:230px;
+  right:-100px;
+  bottom:-100px;
+  border:1px solid rgba(255,45,35,.25);
+  border-radius:50%;
+  box-shadow:0 0 0 25px rgba(255,45,35,.025),0 0 0 50px rgba(255,45,35,.02);
+}
+.about-art-inner{
+  position:relative;
+  z-index:1;
+  width:100%;
+  min-height:400px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  direction:ltr;
+  text-align:center;
+}
+.about-art-kicker{
+  position:absolute;
+  top:12px;
+  left:0;
+  color:#c7aaa3;
+  font:10px Orbitron,sans-serif;
+  letter-spacing:3px;
+}
+.about-art-inner strong{
+  font:900 clamp(48px,7vw,82px)/1.08 Orbitron,sans-serif;
+  letter-spacing:-4px;
+  text-shadow:0 0 35px rgba(255,36,24,.25);
+}
+.about-art-inner strong span{
+  color:#ff392e;
+}
+.about-art-line{
+  width:75px;
+  height:2px;
+  margin:28px auto 18px;
+  background:linear-gradient(90deg,transparent,#ff392e,transparent);
+}
+.about-art-inner small{
+  color:#c5aaa4;
+  font:9px Orbitron,sans-serif;
+  letter-spacing:2px;
+}
+.about-art-index{
+  position:absolute;
+  right:0;
+  bottom:10px;
+  color:#ffffff66;
+  font:9px Orbitron,sans-serif;
+  letter-spacing:2px;
+}
+.artist-about .about-copy{
+  min-width:0;
+}
+.artist-about .about-copy h2{
+  margin:12px 0 8px;
+  font-size:clamp(25px,3vw,38px);
+}
+.about-brand{
+  margin:0 0 25px;
+  color:#ff5146;
+  direction:ltr;
+  font:800 12px Orbitron,sans-serif;
+  letter-spacing:4px;
+}
+.artist-about .about-copy p{
+  color:#c4b5b0;
+  font-size:13px;
+  line-height:2.7;
+}
+.artist-about .about-copy p b{
+  color:#fff;
+}
+.about-stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:28px;
+}
+.about-stats div{
+  min-height:82px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  padding:12px 7px;
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:8px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  backdrop-filter:blur(12px);
+}
+.about-stats strong{
+  color:#ff5146;
+  direction:ltr;
+  font:800 15px Orbitron,sans-serif;
+}
+.about-stats span{
+  color:#b8aaa5;
+  font-size:10px;
+}
+.about-signature{
+  margin-top:26px;
+  color:#ffffffa0;
+  direction:ltr;
+  font:10px Orbitron,sans-serif;
+  letter-spacing:2px;
+}
+@media(max-width:750px){
+  .artist-about .about{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+  .artist-about .art{
+    min-height:330px;
+    padding:25px;
+  }
+  .about-art-inner{
+    min-height:275px;
+  }
+  .about-art-inner strong{
+    font-size:clamp(48px,13vw,72px);
+  }
+  .artist-about .about-copy h2{
+    font-size:27px;
+  }
+  .artist-about .about-copy p{
+    font-size:12px;
+    line-height:2.5;
+  }
+  .about-stats{
+    gap:7px;
+  }
+  .about-stats div{
+    min-height:76px;
+  }
+  .about-stats strong{
+    font-size:12px;
+  }
+  .about-stats span{
+    font-size:9px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .artist-about *{
+    scroll-behavior:auto!important;
+  }
+}
+
+/* ===== ASHKNSALARI — RESPONSIVE MUSIC GRID ===== */
+@media (min-width:481px) and (max-width:600px){
+  #music .track-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-width:100%;
+    gap:14px;
+  }
+  #music .track-details{
+    padding:14px;
+  }
+  #music .track-details h3{
+    font-size:14px;
+  }
+  #music .track-details p{
+    font-size:10px;
+  }
+  #music .track-play{
+    width:100%;
+    padding:11px 8px;
+    font-size:10px;
+  }
+}
+
+@media (max-width:480px){
+  #music .track-grid{
+    grid-template-columns:minmax(0,1fr);
+    max-width:430px;
+  }
+}
+
+/* ===== ASHKNSALARI — CINEMATIC MUSIC ARCHIVE ===== */
+
+.music-archive{
+  width:min(1100px,92%);
+  margin:65px auto 120px;
+}
+
+.music-archive .page-card{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:10px 24px;
+  min-height:185px;
+  margin:24px 0;
+  padding:30px 34px;
+  border:1px solid #ffffff20;
+  border-left:3px solid #a91d27;
+  border-radius:5px 18px 18px 5px;
+  background:
+    radial-gradient(ellipse at 95% 50%,#7d101a25,transparent 48%),
+    linear-gradient(120deg,#171313,#090808 72%);
+  box-shadow:0 18px 45px #00000035;
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+
+.music-archive .page-card::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;
+  right:0;
+  width:42%;
+  height:100%;
+  background:linear-gradient(110deg,transparent,#ffffff06);
+  pointer-events:none;
+}
+
+.music-archive .page-card:hover{
+  transform:translateY(-5px);
+  border-color:#a91d2777;
+  border-left-color:#ed3542;
+  box-shadow:0 24px 55px #00000065,0 0 25px #a91d2712;
+}
+
+.music-archive .page-card h2{
+  grid-column:1;
+  margin:0;
+  color:#f5eeee;
+  font-family:Orbitron,Vazirmatn,sans-serif;
+  font-size:clamp(20px,3vw,29px);
+  font-weight:800;
+  letter-spacing:1px;
+  line-height:1.5;
+}
+
+.music-archive .page-card p{
+  grid-column:1;
+  margin:0;
+  color:#a99fa0;
+  font-size:13px;
+  line-height:2.1;
+}
+
+.music-archive .track-play,
+.music-archive .page-back{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:fit-content;
+  min-height:42px;
+  margin:8px 8px 0 0;
+  padding:10px 18px;
+  border:1px solid #a91d2777;
+  border-radius:5px;
+  background:#a91d2718;
+  color:#f3dfe0;
+  font-family:Vazirmatn,sans-serif;
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background .25s,border-color .25s,transform .25s;
+}
+
+.music-archive .track-play:hover,
+.music-archive .page-back:hover{
+  background:#a91d27;
+  border-color:#ed3542;
+  color:#fff;
+  transform:translateY(-2px);
+}
+
+.music-archive > .page-back{
+  margin-top:35px;
+  background:transparent;
+}
+
+@media(max-width:600px){
+  .music-archive{
+    width:90%;
+    margin:38px auto 85px;
+  }
+
+  .music-archive .page-card{
+    grid-template-columns:1fr;
+    gap:12px;
+    min-height:0;
+    padding:23px 20px;
+    margin:17px 0;
+  }
+
+  .music-archive .page-card h2{
+    font-size:21px;
+  }
+
+  .music-archive .page-card p{
+    font-size:12px;
+  }
+
+  .music-archive .track-play,
+  .music-archive .page-card .page-back{
+    min-height:44px;
+    margin:5px 0 0;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .music-archive .page-card,
+  .music-archive .track-play,
+  .music-archive .page-back{
+    transition:none;
+  }
+}
+
+
+/* ===== ASHKNSALARI — ATОMI ARCHIVE COVER ===== */
+
+.music-archive .atomi-card{
+  grid-template-columns:130px minmax(0,1fr);
+  column-gap:28px;
+  align-items:center;
+}
+
+.music-archive .atomi-card .archive-cover{
+  grid-column:1;
+  grid-row:1 / span 4;
+  display:block;
+  width:130px;
+  max-width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border:1px solid #a91d2777;
+  border-radius:9px;
+  box-shadow:0 12px 32px #0009,0 0 22px #a91d2720;
+}
+
+.music-archive .atomi-card h2,
+.music-archive .atomi-card p,
+.music-archive .atomi-card .track-play,
+.music-archive .atomi-card .page-back{
+  grid-column:2;
+}
+
+.music-archive .atomi-card h2{
+  grid-row:1;
+}
+
+.music-archive .atomi-card p{
+  grid-row:2;
+}
+
+.music-archive .atomi-card .track-play{
+  grid-row:3;
+}
+
+.music-archive .atomi-card .page-back{
+  grid-row:4;
+}
+
+@media(max-width:600px){
+  .music-archive .atomi-card{
+    grid-template-columns:minmax(0,1fr);
+    justify-items:start;
+  }
+
+  .music-archive .atomi-card .archive-cover{
+    grid-column:1;
+    grid-row:auto;
+    width:130px;
+    max-width:100%;
+    justify-self:center;
+    margin:0 auto 8px;
+  }
+
+  .music-archive .atomi-card h2,
+  .music-archive .atomi-card p,
+  .music-archive .atomi-card .track-play,
+  .music-archive .atomi-card .page-back{
+    grid-column:1;
+    grid-row:auto;
+  }
+}
+
+
+/* ATОMI COVER — FIXED SQUARE SIZE */
+.music-archive .atomi-card .archive-cover {
+  width: 130px !important;
+  height: 130px !important;
+  min-height: 130px;
+  max-height: 130px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  align-self: center;
 }

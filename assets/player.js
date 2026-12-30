@@ -19,20 +19,32 @@
      !duration || !volume || !mute || !openBtn || !closeBtn) return;
 
   const tracks = [
-    {title:'ATОMI MIX',src:base+'music/atomi_mix.mp3',cover:base+'covers/atomi-cover.webp'},
+    {title:'ATОMI',src:base+'music/atomi_mix.mp3',cover:base+'covers/atomi-cover.webp'},
     {title:'SOS MOMENTO',src:base+'music/SOS MOMENTO.mp3',cover:null}
   ];
 
   let index = 0;
 
+  let closeTimer = null;
+
   function openPlayer(){
+    clearTimeout(closeTimer);
+    player.classList.remove('is-closing');
     player.classList.add('is-open');
     openBtn.setAttribute('aria-expanded','true');
   }
 
   function closePlayer(){
-    player.classList.remove('is-open');
+    if(!player.classList.contains('is-open')) return;
+
+    clearTimeout(closeTimer);
+    player.classList.add('is-closing');
     openBtn.setAttribute('aria-expanded','false');
+
+    closeTimer = setTimeout(()=>{
+      player.classList.remove('is-open','is-closing');
+      closeTimer = null;
+    },260);
   }
 
   openBtn.addEventListener('click',openPlayer);
@@ -41,14 +53,6 @@
     event.stopPropagation();
     closePlayer();
   });
-
-  document.addEventListener('click',function(event){
-    const target = event.target;
-    if(target && target.closest && target.closest('#ap-close')){
-      event.preventDefault();
-      closePlayer();
-    }
-  },true);
 
   function timeText(value){
     if(!Number.isFinite(value)) return '0:00';
